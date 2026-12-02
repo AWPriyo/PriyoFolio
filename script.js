@@ -134,6 +134,21 @@
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(function (el) { revealer.observe(el); });
 
+    /* project filters */
+    var projectFilterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-project-filter]'));
+    var projectCards = Array.prototype.slice.call(document.querySelectorAll('.project-card[data-project-category]'));
+    projectFilterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var filter = button.dataset.projectFilter;
+            projectFilterButtons.forEach(function (filterButton) {
+                filterButton.setAttribute('aria-pressed', String(filterButton === button));
+            });
+            projectCards.forEach(function (card) {
+                card.hidden = filter !== 'all' && card.dataset.projectCategory !== filter;
+            });
+        });
+    });
+
     /* contact cards: staggered entrance */
     document.querySelectorAll('.contact .c-item').forEach(function (c, i) { c.style.transitionDelay = (i * 60) + 'ms'; });
 

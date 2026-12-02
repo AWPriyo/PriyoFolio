@@ -554,6 +554,41 @@ main, .footer { position: relative; z-index: 1; }
     align-items: stretch;
     gap: 18px;
 }
+.project-filters {
+    width: 100%;
+    max-width: var(--content-width);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: -18px 0 30px;
+}
+.project-filter-button {
+    padding: 10px 18px;
+    border: 1px solid rgb(var(--theme-accent-rgb));
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.project-filter-button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--theme-accent) 15%, transparent);
+    box-shadow: inset 0 0 0 1px rgb(var(--theme-accent-rgb));
+}
+.project-filter-button:hover {
+    transform: translateY(-2px);
+    border-color: var(--theme-accent);
+    background: var(--theme-accent);
+    color: #fff;
+}
+.project-filter-button:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 3px;
+}
 .project-card {
     display: flex;
     flex-direction: column;
@@ -565,6 +600,7 @@ main, .footer { position: relative; z-index: 1; }
     box-shadow: 0 18px 44px -28px rgba(4, 9, 30, 0.95);
     transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
+.project-card[hidden] { display: none; }
 .project-card:hover {
     transform: translateY(-7px);
     border-color: color-mix(in srgb, rgb(var(--glow)) 55%, var(--line));
@@ -1085,6 +1121,8 @@ main, .footer { position: relative; z-index: 1; }
     .timeline::before { left: -16px; }
     .edu::before { left: -25px; }
     .edu:hover { transform: translateY(-4px); }
+    .project-filters { gap: 6px; }
+    .project-filter-button { flex: 1 1 0; min-width: 0; padding: 9px 5px; font-size: 0.72rem; }
     .project-content { padding: 22px 18px; }
     .project-heading { align-items: center; }
     .project-github { width: 46px; height: 46px; }

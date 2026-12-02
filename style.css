@@ -489,6 +489,7 @@ main, .footer { position: relative; z-index: 1; }
 .expertise-tools { --card-c: #ffb45e; }
 .expertise-ai { --card-c: #ff5fa2; }
 .expertise-others { --card-c: #54c9ff; }
+.expertise-photography { --card-c: #b69cff; }
 .expertise-heading {
     display: flex;
     align-items: center;

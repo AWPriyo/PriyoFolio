@@ -116,7 +116,11 @@
         </section>
 
         <!-- EXPERTISE -->
-        <section id="skills" class="section section-alt expertise">
+        <section id="skills" class="section section-alt expertise" data-view-mode="grid">
+            <div class="section-layout-toggle" role="group" aria-label="Skills layout">
+                <button class="section-layout-button" type="button" data-layout-mode="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button class="section-layout-button" type="button" data-layout-mode="list" aria-label="List view" title="List view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+            </div>
             <h2 class="section-title">Skills</h2>
             <p class="section-note">Technologies and tools I use to build, design, analyze, and solve problems.</p>
 
@@ -244,7 +248,11 @@
 
 
         <!-- PROJECTS -->
-        <section id="projects" class="section">
+        <section id="projects" class="section" data-view-mode="grid">
+            <div class="section-layout-toggle" role="group" aria-label="Projects layout">
+                <button class="section-layout-button" type="button" data-layout-mode="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button class="section-layout-button" type="button" data-layout-mode="list" aria-label="List view" title="List view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+            </div>
             <h2 class="section-title">Projects</h2>
             <p class="section-note">Selected academic and personal projects.</p>
             <div class="project-filters" role="group" aria-label="Filter projects">
@@ -282,6 +290,7 @@
                             <span>AI &amp; LLM</span>
                             <span>Academic Advising</span>
                         </div>
+                        <span class="project-completion-year">2026</span>
                     </div>
                 </article>
                 <article class="project-card reveal" data-project-category="previous">
@@ -315,6 +324,7 @@
                             <span>Subnetting</span>
                             <span>Network Architecture</span>
                         </div>
+                        <span class="project-completion-year">2025</span>
                     </div>
                 </article>
                 <article class="project-card reveal" data-project-category="previous">
@@ -352,6 +362,7 @@
                             <span>CPU Scheduling</span>
                             <span>Gantt Chart</span>
                         </div>
+                        <span class="project-completion-year">2025</span>
                     </div>
                 </article>
                 <article class="project-card reveal" data-project-category="previous">
@@ -389,6 +400,7 @@
                             <span>Greedy Algorithms</span>
                             <span>Quick Sort</span>
                         </div>
+                        <span class="project-completion-year">2025</span>
                     </div>
                 </article>
                 <article class="project-card reveal" data-project-category="previous">
@@ -427,6 +439,7 @@
                             <span>Linked List</span>
                             <span>LocalStorage</span>
                         </div>
+                        <span class="project-completion-year">2024</span>
                     </div>
                 </article>
                 <article class="project-card reveal" data-project-category="previous">
@@ -459,6 +472,7 @@
                             <span>Java I/O</span>
                             <span>IntelliJ IDEA</span>
                         </div>
+                        <span class="project-completion-year">2024</span>
                     </div>
                 </article>
             </div>
@@ -476,7 +490,11 @@
         </section>-->
 
         <!-- EDUCATION -->
-        <section id="education" class="section section-alt">
+        <section id="education" class="section section-alt" data-view-mode="grid">
+            <div class="section-layout-toggle" role="group" aria-label="Academic background layout">
+                <button class="section-layout-button" type="button" data-layout-mode="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button class="section-layout-button" type="button" data-layout-mode="list" aria-label="List view" title="List view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+            </div>
             <h2 class="section-title">Academic Background</h2>
             <ol class="timeline">
                 <li class="edu reveal">
@@ -512,7 +530,11 @@
         </section>
 
         <!-- EXPERIENCE -->
-        <section id="experience" class="section">
+        <section id="experience" class="section" data-view-mode="grid">
+            <div class="section-layout-toggle" role="group" aria-label="Work experience layout">
+                <button class="section-layout-button" type="button" data-layout-mode="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button class="section-layout-button" type="button" data-layout-mode="list" aria-label="List view" title="List view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+            </div>
             <h2 class="section-title">Work Experience</h2>
             <p class="section-note">My professional and practical experience.</p>
             <ol class="timeline experience-timeline">
@@ -528,7 +550,11 @@
         </section>
 
         <!-- ACTIVITIES -->
-        <section id="activities" class="section section-alt">
+        <section id="activities" class="section section-alt" data-view-mode="grid">
+            <div class="section-layout-toggle" role="group" aria-label="Club activities layout">
+                <button class="section-layout-button" type="button" data-layout-mode="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button class="section-layout-button" type="button" data-layout-mode="list" aria-label="List view" title="List view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+            </div>
             <h2 class="section-title">Club Activities</h2>
             <p class="section-note">Events, communities, and activities I take part in.</p>
             <ol class="timeline activity-timeline">
@@ -560,13 +586,23 @@
         </section>
 
         <!-- CERTIFICATES -->
-        <section id="certificates" class="section section-alt">
+        <section id="certificates" class="section section-alt" data-view-mode="grid">
+            <div class="section-layout-toggle" role="group" aria-label="Certificates layout">
+                <button class="section-layout-button" type="button" data-layout-mode="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button class="section-layout-button" type="button" data-layout-mode="list" aria-label="List view" title="List view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+            </div>
             <h2 class="section-title">Certificates</h2>
-            <p class="section-note">Project and professional certificate details coming soon.</p>
+            <div class="certificate-placeholder">
+                <p class="section-note">Project and professional certificate details coming soon.</p>
+            </div>
         </section>
 
         <!-- REFERENCES -->
-        <section id="references" class="section">
+        <section id="references" class="section" data-view-mode="grid">
+            <div class="section-layout-toggle" role="group" aria-label="References layout">
+                <button class="section-layout-button" type="button" data-layout-mode="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button class="section-layout-button" type="button" data-layout-mode="list" aria-label="List view" title="List view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+            </div>
             <h2 class="section-title">References</h2>
             <p class="section-note">Professional reference</p>
             <div class="reference-grid">
@@ -600,7 +636,11 @@
         </section>
 
         <!-- CONTACT -->
-        <section id="contact" class="section">
+        <section id="contact" class="section" data-view-mode="grid">
+            <div class="section-layout-toggle" role="group" aria-label="Contact layout">
+                <button class="section-layout-button" type="button" data-layout-mode="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button class="section-layout-button" type="button" data-layout-mode="list" aria-label="List view" title="List view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+            </div>
             <h2 class="section-title">Connect with me</h2>
             <p class="section-note">I'm always open to discussing new projects, opportunities, or just having a chat about technology!</p>
             <div class="contact reveal">

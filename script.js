@@ -149,6 +149,21 @@
         });
     });
 
+    /* per-section grid and list layouts */
+    document.querySelectorAll('.section-layout-toggle').forEach(function (group) {
+        var section = group.closest('.section');
+        var layoutButtons = Array.prototype.slice.call(group.querySelectorAll('[data-layout-mode]'));
+        layoutButtons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                var mode = button.dataset.layoutMode;
+                section.setAttribute('data-view-mode', mode);
+                layoutButtons.forEach(function (layoutButton) {
+                    layoutButton.setAttribute('aria-pressed', String(layoutButton === button));
+                });
+            });
+        });
+    });
+
     /* contact cards: staggered entrance */
     document.querySelectorAll('.contact .c-item').forEach(function (c, i) { c.style.transitionDelay = (i * 60) + 'ms'; });
 

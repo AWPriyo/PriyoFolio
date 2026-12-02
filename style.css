@@ -402,7 +402,7 @@ main, .footer { position: relative; z-index: 1; }
 }
 #education::before { background: var(--blue); right: auto; left: -150px; opacity: 0.2; }
 #contact::before   { background: var(--green); opacity: 0.12; }
-.section > * { position: relative; }
+.section > * { position: relative; width: 100%; max-width: var(--content-width); }
 .section-alt { background: color-mix(in srgb, var(--navy-900) 78%, transparent); }
 .section-title {
     font-family: var(--head); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); color: #fff;
@@ -412,7 +412,7 @@ main, .footer { position: relative; z-index: 1; }
     content: ''; display: block; width: 120px; height: 5px; border-radius: 5px; margin: 14px auto 0;
     background: linear-gradient(90deg, var(--red) 0 25%, var(--purple) 25% 50%, var(--blue) 50% 75%, var(--green) 75% 100%);
 }
-.section-note { color: var(--muted); max-width: 560px; text-align: center; margin: -26px 0 40px; }
+.section-note { color: var(--muted); text-align: center; margin: -26px 0 40px; }
 
 /* scroll reveal */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -448,7 +448,7 @@ main, .footer { position: relative; z-index: 1; }
 .facts span { font-size: 0.85rem; color: var(--muted); }
 
 /* ---------- skills (used if you enable the section) ---------- */
-.skills { width: 100%; max-width: 720px; display: grid; gap: 22px; }
+.skills { width: 100%; max-width: var(--content-width); display: grid; gap: 22px; }
 .skill-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; }
 .pct { color: var(--green); font-variant-numeric: tabular-nums; }
 .bar { height: 10px; border-radius: 10px; background: var(--glass); overflow: hidden; }
@@ -954,9 +954,7 @@ main, .footer { position: relative; z-index: 1; }
     display: flex;
     flex-direction: column;
     gap: 18px;
-    max-width: 1000px;
 }
-#experience .experience-timeline { max-width: 880px; }
 #education .edu,
 #experience .edu {
     grid-template-columns: 96px minmax(0, 1fr);

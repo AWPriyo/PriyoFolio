@@ -348,6 +348,7 @@ main, .footer { position: relative; z-index: 1; }
 .btn-github { --social-color: #facc15; }
 .btn-site {
     --social-color: var(--theme-accent);
+    --site-hover-color: #512da8;
     color: #fff;
     background: transparent;
     border: 2px solid var(--theme-accent);
@@ -361,8 +362,12 @@ main, .footer { position: relative; z-index: 1; }
 .btn-site:hover,
 .btn-site:hover i,
 .btn-site:hover span {
-    background: var(--theme-accent);
+    background: var(--site-hover-color);
     color: #fff;
+}
+.btn-site:hover {
+    border-color: var(--site-hover-color);
+    box-shadow: inset 0 0 0 1px var(--site-hover-color), 0 10px 28px -12px var(--site-hover-color);
 }
 .btn-github:hover,
 .btn-github:hover i,

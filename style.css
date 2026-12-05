@@ -346,7 +346,7 @@ main, .footer { position: relative; z-index: 1; }
 .btn-social i { font-size: 1.15rem; }
 .btn-linkedin { --social-color: #0a66c2; }
 .btn-github { --social-color: #facc15; }
-.btn-site { --social-color: #4285f4; }
+.btn-site { --social-color: var(--theme-accent); color: #fff; }
 .btn-social:hover {
     background: var(--social-color);
     color: #fff;

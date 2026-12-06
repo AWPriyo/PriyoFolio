@@ -26,6 +26,7 @@
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#workflow" class="nav-link">Workflow</a></li>
                 <li class="nav-dropdown">
                     <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false">
                         Education <i class="fas fa-chevron-down" aria-hidden="true"></i>
@@ -244,6 +245,45 @@
             </div>
         </section>
 
+        <!-- WORKFLOW -->
+        <section id="workflow" class="section section-alt workflow-section">
+            <h2 class="section-title">Software Development Workflow</h2>
+            <p class="section-note">Explore how I learn, solve problems, build applications, and bring ideas to life.</p>
+
+            <div class="workflow-toolbar" aria-label="Workflow controls">
+                <div class="workflow-actions">
+                    <button class="workflow-button workflow-start" id="workflowStart" type="button">Start workflow</button>
+                    <button class="workflow-button" id="workflowReset" type="button">Reset</button>
+                </div>
+                <span class="workflow-status" id="workflowStatus" role="status" aria-live="polite">Explore the diagram or start the workflow.</span>
+            </div>
+
+            <div class="workflow-window">
+                <div class="workflow-window-bar" aria-hidden="true">
+                    <span class="workflow-window-dot workflow-dot-red"></span>
+                    <span class="workflow-window-dot workflow-dot-amber"></span>
+                    <span class="workflow-window-dot workflow-dot-green"></span>
+                    <span class="workflow-filename">software-development.state</span>
+                </div>
+                <div class="workflow-scroll">
+                    <svg id="workflowDiagram" viewBox="0 0 1200 830" role="group" aria-label="Interactive software development workflow diagram"></svg>
+                </div>
+            </div>
+
+            <div class="workflow-legend" aria-label="Diagram legend">
+                <span><i class="workflow-key workflow-key-blue"></i>Main state</span>
+                <span><i class="workflow-key workflow-key-red"></i>Domains</span>
+                <span><i class="workflow-key workflow-key-green"></i>Intermediate states</span>
+                <span><i class="workflow-key workflow-key-amber"></i>Advanced stages</span>
+                <span>● Initial state &nbsp; ◉ Final state</span>
+            </div>
+
+            <div class="workflow-details">
+                <h3 id="workflowStateTitle">Explore the workflow</h3>
+                <p id="workflowDescription">Select a state to learn about it, or start the workflow to follow valid transitions.</p>
+                <div id="workflowChoices" aria-label="Available next steps"></div>
+            </div>
+        </section>
 
 
         <!-- PROJECTS -->
@@ -703,5 +743,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="workflow.js"></script>
 </body>
 </html>

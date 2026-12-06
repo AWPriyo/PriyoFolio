@@ -26,7 +26,8 @@ The site is built with plain HTML, CSS, and JavaScript, with no build step requi
 - Responsive personal portfolio with a mobile-friendly navigation menu
 - Animated hero section with a profile-photo slideshow
 - Interactive background themes and particle animation
-- Sections for skills, education, experience, activities, references, and contact
+- Interactive software development workflow state machine after the skills section
+- Sections for education, experience, activities, references, and contact
 - Motion effects that respect the visitor's reduced-motion preference
 
 ## Tech Stack
@@ -63,6 +64,7 @@ PriyoFolio/
 ├── index.html
 ├── style.css
 ├── script.js
+├── workflow.js
 └── images/
 ```
 

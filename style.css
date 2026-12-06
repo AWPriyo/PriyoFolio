@@ -920,7 +920,7 @@ main, .footer { position: relative; z-index: 1; }
 }
 .gallery-filter-button {
     padding: 9px 16px;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--theme-accent) 38%, var(--line));
     border-radius: 999px;
     color: var(--muted);
     background: var(--glass);
@@ -933,9 +933,9 @@ main, .footer { position: relative; z-index: 1; }
 .gallery-filter-button:hover,
 .gallery-filter-button[aria-pressed="true"] {
     color: #fff;
-    border-color: var(--gallery-maroon);
-    background: color-mix(in srgb, var(--gallery-maroon) 28%, transparent);
-    box-shadow: 0 7px 20px -10px var(--gallery-maroon);
+    border-color: var(--theme-accent);
+    background: color-mix(in srgb, var(--theme-accent) 28%, transparent);
+    box-shadow: 0 7px 20px -10px rgba(var(--theme-accent-rgb), 0.9);
 }
 .gallery-filter-button:hover { transform: translateY(-2px); }
 .gallery-grid {

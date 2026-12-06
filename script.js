@@ -155,20 +155,24 @@
     var galleryEmpty = $('galleryEmpty');
     var galleryViewMore = $('galleryViewMore');
     var galleryExpanded = false;
+    var activeGalleryCategory = 'campus-life';
     function filterGallery(category) {
         var visibleCount = 0;
+        var matchingCount = 0;
+        activeGalleryCategory = category;
         galleryFilterButtons.forEach(function (button) {
             button.setAttribute('aria-pressed', String(button.dataset.galleryFilter === category));
         });
-        galleryCards.forEach(function (card, index) {
+        galleryCards.forEach(function (card) {
             var categories = card.dataset.galleryCategories.split(/\s+/);
             var matchesCategory = category === 'all' || categories.indexOf(category) !== -1;
-            var visible = matchesCategory && (category !== 'all' || galleryExpanded || index < 6);
+            var visible = matchesCategory && (galleryExpanded || visibleCount < 6);
             card.hidden = !visible;
             if (visible) visibleCount++;
+            if (matchesCategory) matchingCount++;
         });
         if (galleryViewMore) {
-            galleryViewMore.hidden = category !== 'all' || galleryCards.length <= 6 || galleryExpanded;
+            galleryViewMore.hidden = matchingCount < 6 || galleryExpanded;
         }
         if (galleryEmpty) {
             galleryEmpty.hidden = galleryCards.length > 0 && visibleCount > 0;
@@ -186,7 +190,7 @@
     if (galleryViewMore) {
         galleryViewMore.addEventListener('click', function () {
             galleryExpanded = true;
-            filterGallery('all');
+            filterGallery(activeGalleryCategory);
         });
     }
     if (galleryFilterButtons.length) filterGallery('campus-life');

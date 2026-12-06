@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261207-site-v8">
+    <link rel="stylesheet" href="style.css?v=20261207-site-v9">
 </head>
 <body>
     <div class="progress" id="progress"></div>
@@ -234,7 +234,6 @@
                     </div>
                     <div class="tech-grid">
                         <span class="tech-pill">Photography</span>
-                        <span class="tech-pill">Minimal Photography</span>
                         <span class="tech-pill">InShot</span>
                         <span class="tech-pill">Adobe Lightroom</span>
                         <span class="tech-pill">CapCut</span>
@@ -548,13 +547,12 @@
             <div class="gallery-filters" role="group" aria-label="Filter gallery photos">
                 <button class="gallery-filter-button" type="button" data-gallery-filter="all" aria-pressed="true">All</button>
                 <button class="gallery-filter-button" type="button" data-gallery-filter="photography" aria-pressed="false">Photography</button>
-                <button class="gallery-filter-button" type="button" data-gallery-filter="minimal" aria-pressed="false">Minimal</button>
                 <button class="gallery-filter-button" type="button" data-gallery-filter="campus-life" aria-pressed="false">Campus Life</button>
                 <button class="gallery-filter-button" type="button" data-gallery-filter="events" aria-pressed="false">Events</button>
             </div>
 
             <div class="gallery-grid reveal" id="galleryGrid" aria-live="polite">
-                <figure class="gallery-card reveal" data-gallery-category="campus-life">
+                <figure class="gallery-card reveal" data-gallery-categories="campus-life">
                     <button class="gallery-photo" type="button" aria-label="View Capstone C Defence Day photo">
                         <img src="images/CapstC.png" alt="Group photo at the Capstone C defence" loading="lazy">
                     </button>
@@ -565,7 +563,7 @@
                         </div>
                     </figcaption>
                 </figure>
-                <figure class="gallery-card reveal" data-gallery-category="campus-life">
+                <figure class="gallery-card reveal" data-gallery-categories="campus-life">
                     <button class="gallery-photo" type="button" aria-label="View Capstone B Defence Day photo">
                         <img src="images/CapstB.png" alt="Group photo at the Capstone B defence" loading="lazy">
                     </button>
@@ -576,7 +574,7 @@
                         </div>
                     </figcaption>
                 </figure>
-                <figure class="gallery-card reveal" data-gallery-category="campus-life">
+                <figure class="gallery-card reveal" data-gallery-categories="campus-life">
                     <button class="gallery-photo" type="button" aria-label="View CSE friends photo collage">
                         <img src="images/CSE_Friends.png" alt="Collage of moments with CSE friends and classmates" loading="lazy">
                     </button>

@@ -151,7 +151,7 @@
 
     /* gallery category filters */
     var galleryFilterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-filter]'));
-    var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.gallery-card[data-gallery-category]'));
+    var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.gallery-card[data-gallery-categories]'));
     var galleryEmpty = $('galleryEmpty');
     function filterGallery(category) {
         var visibleCount = 0;
@@ -159,7 +159,8 @@
             button.setAttribute('aria-pressed', String(button.dataset.galleryFilter === category));
         });
         galleryCards.forEach(function (card) {
-            var visible = category === 'all' || card.dataset.galleryCategory === category;
+            var categories = card.dataset.galleryCategories.split(/\s+/);
+            var visible = category === 'all' || categories.indexOf(category) !== -1;
             card.hidden = !visible;
             if (visible) visibleCount++;
         });

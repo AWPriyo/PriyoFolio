@@ -153,17 +153,23 @@
     var galleryFilterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-filter]'));
     var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.gallery-card[data-gallery-categories]'));
     var galleryEmpty = $('galleryEmpty');
+    var galleryViewMore = $('galleryViewMore');
+    var galleryExpanded = false;
     function filterGallery(category) {
         var visibleCount = 0;
         galleryFilterButtons.forEach(function (button) {
             button.setAttribute('aria-pressed', String(button.dataset.galleryFilter === category));
         });
-        galleryCards.forEach(function (card) {
+        galleryCards.forEach(function (card, index) {
             var categories = card.dataset.galleryCategories.split(/\s+/);
-            var visible = category === 'all' || categories.indexOf(category) !== -1;
+            var matchesCategory = category === 'all' || categories.indexOf(category) !== -1;
+            var visible = matchesCategory && (category !== 'all' || galleryExpanded || index < 6);
             card.hidden = !visible;
             if (visible) visibleCount++;
         });
+        if (galleryViewMore) {
+            galleryViewMore.hidden = category !== 'all' || galleryCards.length <= 6 || galleryExpanded;
+        }
         if (galleryEmpty) {
             galleryEmpty.hidden = galleryCards.length > 0 && visibleCount > 0;
             galleryEmpty.textContent = galleryCards.length > 0 && visibleCount === 0
@@ -172,8 +178,17 @@
         }
     }
     galleryFilterButtons.forEach(function (button) {
-        button.addEventListener('click', function () { filterGallery(button.dataset.galleryFilter); });
+        button.addEventListener('click', function () {
+            galleryExpanded = false;
+            filterGallery(button.dataset.galleryFilter);
+        });
     });
+    if (galleryViewMore) {
+        galleryViewMore.addEventListener('click', function () {
+            galleryExpanded = true;
+            filterGallery('all');
+        });
+    }
     if (galleryFilterButtons.length) filterGallery('campus-life');
 
     /* contact cards: staggered entrance */

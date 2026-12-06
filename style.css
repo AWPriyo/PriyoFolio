@@ -938,6 +938,11 @@ main, .footer { position: relative; z-index: 1; }
     box-shadow: 0 7px 20px -10px rgba(var(--theme-accent-rgb), 0.9);
 }
 .gallery-filter-button:hover { transform: translateY(-2px); }
+.gallery-view-more {
+    display: block;
+    margin: 24px auto 0;
+}
+.gallery-view-more[hidden] { display: none; }
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -26,6 +26,7 @@ The site is built with plain HTML, CSS, and JavaScript, with no build step requi
 - Responsive personal portfolio with a mobile-friendly navigation menu
 - Animated hero section with a profile-photo slideshow
 - Interactive background themes and particle animation
+- A filterable “Through My Lens” gallery, ready for photos and a keyboard-navigable lightbox
 - Sections for skills, projects, education, experience, activities, references, and contact
 - Motion effects that respect the visitor's reduced-motion preference
 

@@ -174,7 +174,7 @@
     galleryFilterButtons.forEach(function (button) {
         button.addEventListener('click', function () { filterGallery(button.dataset.galleryFilter); });
     });
-    if (galleryFilterButtons.length) filterGallery('all');
+    if (galleryFilterButtons.length) filterGallery('campus-life');
 
     /* contact cards: staggered entrance */
     document.querySelectorAll('.contact .c-item').forEach(function (c, i) { c.style.transitionDelay = (i * 60) + 'ms'; });

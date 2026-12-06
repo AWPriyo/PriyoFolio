@@ -172,7 +172,9 @@
             if (matchesCategory) matchingCount++;
         });
         if (galleryViewMore) {
-            galleryViewMore.hidden = matchingCount < 6 || galleryExpanded;
+            galleryViewMore.hidden = matchingCount < 6;
+            galleryViewMore.textContent = galleryExpanded ? 'View Less' : 'View More';
+            galleryViewMore.setAttribute('aria-expanded', String(galleryExpanded));
         }
         if (galleryEmpty) {
             galleryEmpty.hidden = galleryCards.length > 0 && visibleCount > 0;
@@ -189,7 +191,7 @@
     });
     if (galleryViewMore) {
         galleryViewMore.addEventListener('click', function () {
-            galleryExpanded = true;
+            galleryExpanded = !galleryExpanded;
             filterGallery(activeGalleryCategory);
         });
     }

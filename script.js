@@ -134,20 +134,50 @@
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(function (el) { revealer.observe(el); });
 
+    function updateExpandButton(button, expanded) {
+        button.querySelector('span').textContent = expanded ? 'View Less' : 'View More';
+        button.querySelector('i').className = 'fas fa-chevron-' + (expanded ? 'up' : 'down');
+        button.setAttribute('aria-expanded', String(expanded));
+    }
+
     /* project filters */
     var projectFilterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-project-filter]'));
     var projectCards = Array.prototype.slice.call(document.querySelectorAll('.project-card[data-project-category]'));
+    var projectViewMore = $('projectViewMore');
+    var projectExpanded = false;
+    var activeProjectFilter = 'all';
+    function filterProjects(category) {
+        var visibleCount = 0;
+        var matchingCount = 0;
+        activeProjectFilter = category;
+        projectFilterButtons.forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.projectFilter === category));
+        });
+        projectCards.forEach(function (card) {
+            var matchesCategory = category === 'all' || card.dataset.projectCategory === category;
+            var visible = matchesCategory && (projectExpanded || visibleCount < 6);
+            card.hidden = !visible;
+            if (visible) visibleCount++;
+            if (matchesCategory) matchingCount++;
+        });
+        if (projectViewMore) {
+            projectViewMore.hidden = matchingCount <= 6;
+            updateExpandButton(projectViewMore, projectExpanded);
+        }
+    }
     projectFilterButtons.forEach(function (button) {
         button.addEventListener('click', function () {
-            var filter = button.dataset.projectFilter;
-            projectFilterButtons.forEach(function (filterButton) {
-                filterButton.setAttribute('aria-pressed', String(filterButton === button));
-            });
-            projectCards.forEach(function (card) {
-                card.hidden = filter !== 'all' && card.dataset.projectCategory !== filter;
-            });
+            projectExpanded = false;
+            filterProjects(button.dataset.projectFilter);
         });
     });
+    if (projectViewMore) {
+        projectViewMore.addEventListener('click', function () {
+            projectExpanded = !projectExpanded;
+            filterProjects(activeProjectFilter);
+        });
+    }
+    if (projectFilterButtons.length) filterProjects('all');
 
     /* gallery category filters */
     var galleryFilterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-filter]'));
@@ -172,9 +202,8 @@
             if (matchesCategory) matchingCount++;
         });
         if (galleryViewMore) {
-            galleryViewMore.hidden = matchingCount < 6;
-            galleryViewMore.textContent = galleryExpanded ? 'View Less' : 'View More';
-            galleryViewMore.setAttribute('aria-expanded', String(galleryExpanded));
+            galleryViewMore.hidden = matchingCount <= 6;
+            updateExpandButton(galleryViewMore, galleryExpanded);
         }
         if (galleryEmpty) {
             galleryEmpty.hidden = galleryCards.length > 0 && visibleCount > 0;

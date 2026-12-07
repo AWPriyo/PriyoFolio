@@ -9,7 +9,7 @@ Showcasing my journey in computer science, web development, app development and 
 [![GitHub repository](https://img.shields.io/badge/GitHub-AWPriyo%2FPriyoFolio-181717?style=for-the-badge&logo=github)](https://github.com/AWPriyo/PriyoFolio)
 [![Built with HTML, CSS and JavaScript](https://img.shields.io/badge/Built%20with-HTML%20%7C%20CSS%20%7C%20JavaScript-6c63ff?style=for-the-badge)](#tech-stack)
 
-[About](#about) · [Highlights](#highlights) · [Tech Stack](#tech-stack) · [Run Locally](#run-locally) · [Contact](#contact)
+[About](#about) · [Preview](#preview) · [Highlights](#highlights) · [Tech Stack](#tech-stack) · [Run Locally](#run-locally) · [Contact](#contact)
 
 </div>
 
@@ -20,6 +20,12 @@ Showcasing my journey in computer science, web development, app development and 
 I'm a Computer Science and Engineering student at **East West University, Dhaka**. This portfolio introduces who I am, the technologies I work with, and my academic and professional journey.
 
 The site is built with plain HTML, CSS, and JavaScript, with no build step required.
+
+## Preview
+
+<p align="center">
+  <img src="images/SS1.png" alt="PriyoFolio desktop and mobile preview" width="100%">
+</p>
 
 ## Highlights
 
